@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Pricing — YANZAPI</title>
+  <meta name="description" content="Explore YANZAPI API plans and usage limits.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+
+  <style>
+    .pricing-main{max-width:1200px;min-height:75vh;margin:auto;padding:65px var(--page-padding) 100px}
+    .pricing-heading{text-align:center;margin-bottom:55px}
+    .pricing-kicker{color:#77746b;font:10px var(--font-mono);letter-spacing:.09em}
+    .pricing-heading h1{margin-top:20px;font:700 clamp(45px,7vw,76px)/1 var(--font-heading);letter-spacing:-.08em}
+    .pricing-heading h1 span{font:italic 400 1em var(--font-editorial)}
+    .pricing-heading p{max-width:490px;margin:17px auto 0;color:#77746b;font-size:12px;line-height:1.9}
+    .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:850px;margin:auto}
+    .pricing-card{position:relative;padding:30px;border:1px solid var(--ink);background:var(--white)}
+    .pricing-card.featured{background:#d9ff43}
+    .pricing-plan{font:10px var(--font-mono);letter-spacing:.08em}
+    .pricing-price{margin-top:28px;font:700 clamp(38px,5vw,55px)/1 var(--font-heading);letter-spacing:-.07em}
+    .pricing-price small{font:400 12px var(--font-body);letter-spacing:0}
+    .pricing-description{min-height:40px;margin-top:12px;color:#77746b;font-size:11px;line-height:1.8}
+    .pricing-divider{height:1px;margin:25px 0;background:rgba(23,23,23,.2)}
+    .pricing-features{display:grid;gap:14px;min-height:155px;list-style:none;padding:0}
+    .pricing-features li{display:flex;gap:10px;align-items:flex-start;font-size:11px}
+    .pricing-features li span{font:11px var(--font-mono)}
+    .pricing-button{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:25px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:11px;font-weight:700}
+    .featured .pricing-button{background:var(--white);color:var(--ink)}
+    .pricing-note{max-width:600px;margin:30px auto 0;color:#99958a;text-align:center;font-size:10px;line-height:1.8}
+    @media(max-width:680px){.pricing-main{padding-top:45px}.pricing-grid{grid-template-columns:1fr}.pricing-card{padding:24px}.pricing-features{min-height:0}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI — DEVELOPER API PLATFORM</span>
+    <a href="/docs">Documentation <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/explorer">API Explorer</a>
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/login" class="header-login">Sign in</a>
+      <a href="/login" class="button button-dark button-small">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="pricing-main">
+    <section class="pricing-heading">
+      <div class="pricing-kicker">YANZAPI / PLANS</div>
+      <h1>Simple <span>pricing.</span></h1>
+      <p>
+        Choose the access level that fits your integration.
+        Your usage and plan status are managed from one dashboard.
+      </p>
+    </section>
+
+    <section class="pricing-grid" aria-label="Available plans">
+      <article class="pricing-card">
+        <div class="pricing-plan">01 / FREE</div>
+        <div class="pricing-price">Free</div>
+        <p class="pricing-description">
+          Start exploring the YANZAPI ecosystem.
+        </p>
+
+        <div class="pricing-divider"></div>
+
+        <ul class="pricing-features">
+          <li><span>+</span> 100 API requests</li>
+          <li><span>+</span> 7-day access period</li>
+          <li><span>+</span> Standard API endpoints</li>
+          <li><span>+</span> Basic usage dashboard</li>
+        </ul>
+
+        <a href="/login" class="pricing-button">Get started</a>
+      </article>
+
+      <article class="pricing-card featured">
+        <div class="pricing-plan">02 / PREMIUM</div>
+        <div class="pricing-price">Premium</div>
+        <p class="pricing-description">
+          More capacity for larger projects and integrations.
+        </p>
+
+        <div class="pricing-divider"></div>
+
+        <ul class="pricing-features">
+          <li><span>+</span> 5,000 API requests</li>
+          <li><span>+</span> 30-day access period</li>
+          <li><span>+</span> Premium API endpoints</li>
+          <li><span>+</span> Higher rate limits</li>
+          <li><span>+</span> Priority access features</li>
+        </ul>
+
+        <a href="/login" class="pricing-button">Get Premium</a>
+      </article>
+    </section>
+
+    <p class="pricing-note">
+      Displayed limits are initial examples and may be changed by the
+      YANZAPI owner. Premium activation and payment availability depend
+      on the configured account system.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

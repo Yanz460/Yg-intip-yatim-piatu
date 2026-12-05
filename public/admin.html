@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Owner Console — YANZAPI</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+
+  <style>
+    .admin-main{max-width:1200px;margin:auto;padding:42px var(--page-padding) 90px}
+    .admin-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px}
+    .admin-kicker{font:9px var(--font-mono);letter-spacing:.12em;color:#77746b}
+    .admin-heading h1{margin-top:12px;font:700 clamp(35px,5vw,52px)/1 var(--font-heading);letter-spacing:-.075em}
+    .admin-heading p{margin-top:10px;color:#77746b;font-size:11px}
+    .admin-status{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);font:9px var(--font-mono);white-space:nowrap}
+    .admin-status i{width:7px;height:7px;border-radius:50%;background:#8a9d36}
+    .admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+    .admin-stat{padding:17px;border:1px solid var(--line);background:var(--white)}
+    .admin-stat span{font:9px var(--font-mono);color:#77746b}
+    .admin-stat strong{display:block;margin-top:13px;font:600 27px var(--font-heading);letter-spacing:-.06em}
+    .admin-stat small{display:block;margin-top:5px;color:#77746b;font-size:9px}
+    .admin-panel{border:1px solid var(--line);background:var(--white)}
+    .admin-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;border-bottom:1px solid var(--line)}
+    .admin-panel-head h2{font:600 15px var(--font-heading)}
+    .admin-panel-head p{margin-top:5px;color:#77746b;font-size:9px}
+    .admin-toolbar{display:flex;gap:8px;align-items:center}
+    .admin-search{width:min(240px,42vw);height:36px;padding:0 10px;border:1px solid var(--line);background:var(--paper);font-size:10px;outline:none}
+    .admin-button{height:36px;padding:0 12px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:10px;font-weight:700;cursor:pointer}
+    .admin-table-wrap{overflow-x:auto}
+    .admin-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+    .admin-table th{padding:12px 15px;background:#f5f2e9;color:#77746b;font:9px var(--font-mono);font-weight:400}
+    .admin-table td{padding:14px 15px;border-top:1px solid var(--line);font-size:10px}
+    .admin-table .muted{color:#77746b}
+    .admin-user{font-weight:700}
+    .admin-badge{display:inline-block;padding:5px 7px;background:#eee9dc;font:9px var(--font-mono)}
+    .admin-badge.active{background:#e9f0d7;color:#536525}
+    .admin-badge.suspended{background:#f7e2dc;color:#a34b36}
+    .admin-action{padding:6px 8px;border:1px solid var(--line);background:transparent;font-size:9px;cursor:pointer}
+    .admin-action:hover{background:var(--paper)}
+    .admin-empty{padding:35px;text-align:center;color:#77746b;font-size:10px}
+    .admin-pagination{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid var(--line);font-size:9px;color:#77746b}
+    .admin-pagination button{padding:7px 10px;border:1px solid var(--line);background:transparent;font-size:9px;cursor:pointer}
+    .admin-message{display:none;margin-top:12px;padding:11px;border:1px solid var(--line);font-size:10px}
+    .admin-message.visible{display:block}
+    .admin-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:#17171780}
+    .admin-modal.open{display:grid}
+    .admin-modal-card{width:min(100%,440px);padding:22px;border:1px solid var(--line);background:var(--paper)}
+    .admin-modal-card h2{font:600 20px var(--font-heading)}
+    .admin-modal-card p{margin-top:7px;color:#77746b;font-size:10px;line-height:1.7}
+    .admin-field{margin-top:16px}
+    .admin-field label{display:block;margin-bottom:7px;font:9px var(--font-mono);color:#77746b}
+    .admin-field input,.admin-field select{width:100%;height:40px;padding:0 10px;border:1px solid var(--line);background:white;font-size:11px}
+    .admin-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+    .admin-cancel{height:36px;padding:0 12px;border:1px solid var(--line);background:transparent;font-size:10px;cursor:pointer}
+    @media(max-width:800px){.admin-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.admin-heading{align-items:flex-start;flex-direction:column}.admin-panel-head{align-items:flex-start;flex-direction:column}.admin-toolbar{width:100%}.admin-search{flex:1;width:100%}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI / PRIVATE OWNER CONSOLE</span>
+    <a href="/dashboard">Back to dashboard ↗</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin">Owner Console</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-login">OWNER ACCESS</span>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-heading">
+      <div>
+        <div class="admin-kicker">SYSTEM MANAGEMENT / OVERVIEW</div>
+        <h1>Owner console<span>.</span></h1>
+        <p>Manage users, API access and platform activity.</p>
+      </div>
+      <div class="admin-status"><i></i> PRIVATE ADMIN AREA</div>
+    </section>
+
+    <section class="admin-grid">
+      <article class="admin-stat">
+        <span>TOTAL USERS</span>
+        <strong id="stat-users">—</strong>
+        <small>Registered accounts</small>
+      </article>
+      <article class="admin-stat">
+        <span>ACTIVE USERS</span>
+        <strong id="stat-active">—</strong>
+        <small>Accounts currently active</small>
+      </article>
+      <article class="admin-stat">
+        <span>API REQUESTS</span>
+        <strong id="stat-requests">—</strong>
+        <small>Total recorded requests</small>
+      </article>
+      <article class="admin-stat">
+        <span>ACTIVE API KEYS</span>
+        <strong id="stat-keys">—</strong>
+        <small>Keys currently enabled</small>
+      </article>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>User management</h2>
+          <p>View accounts and manage access limits.</p>
+        </div>
+        <div class="admin-toolbar">
+          <input class="admin-search" id="admin-search" type="search" placeholder="Search name or email...">
+          <button class="admin-button" id="admin-create-user">+ Create user</button>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>USER</th>
+              <th>PLAN</th>
+              <th>STATUS</th>
+              <th>REMAINING</th>
+              <th>JOINED</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users">
+            <tr><td colspan="6" class="admin-empty">Loading user accounts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-pagination">
+        <span id="admin-page-info">Page 1</span>
+        <div>
+          <button id="admin-prev" type="button">Previous</button>
+          <button id="admin-next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="admin-message" id="admin-message" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="admin-modal" id="admin-user-modal" aria-hidden="true">
+    <section class="admin-modal-card">
+      <h2>Create user account</h2>
+      <p>Create a private account. The user will receive access after you share their login credentials securely.</p>
+
+      <form id="admin-user-form">
+        <div class="admin-field">
+          <label for="new-user-name">NAME</label>
+          <input id="new-user-name" name="name" required maxlength="80">
+        </div>
+        <div class="admin-field">
+          <label for="new-user-email">EMAIL</label>
+          <input id="new-user-email" name="email" type="email" required>
+        </div>
+        <div class="admin-field">
+          <label for="new-user-password">TEMPORARY PASSWORD</label>
+          <input id="new-user-password" name="password" type="password" minlength="10" required autocomplete="new-password">
+        </div>
+        <div class="admin-field">
+          <label for="new-user-plan">PLAN</label>
+          <select id="new-user-plan" name="plan">
+            <option value="free">Free</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <div class="admin-modal-actions">
+          <button class="admin-cancel" id="admin-cancel" type="button">Cancel</button>
+          <button class="admin-button" type="submit" id="admin-submit">Create account →</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">PRIVATE OWNER CONSOLE · 2026</span>
+    <div class="footer-links"><a href="/docs">Documentation</a></div>
+  </footer>
+</body>
+</html>

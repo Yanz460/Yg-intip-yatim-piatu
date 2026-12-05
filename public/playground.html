@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>API Playground — YANZAPI</title>
+  <meta name="description" content="Test and explore YANZAPI endpoints.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/playground.js" defer></script>
+
+  <style>
+    .play-main{max-width:1200px;min-height:75vh;margin:auto;padding:60px var(--page-padding) 90px}
+    .play-heading{margin-bottom:35px}
+    .play-kicker{color:#77746b;font:10px var(--font-mono);letter-spacing:.08em}
+    .play-heading h1{margin-top:17px;font:700 clamp(42px,7vw,70px)/1 var(--font-heading);letter-spacing:-.075em}
+    .play-heading p{max-width:550px;margin-top:14px;color:#77746b;font-size:12px;line-height:1.8}
+    .play-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    .play-panel{min-width:0;border:1px solid var(--ink);background:var(--white)}
+    .play-panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .play-panel-head strong{font:600 13px var(--font-heading)}
+    .play-panel-head span{color:#99958a;font:9px var(--font-mono)}
+    .play-form{padding:20px}
+    .play-field{margin-bottom:19px}
+    .play-field label{display:block;margin-bottom:8px;color:#77746b;font:9px var(--font-mono);text-transform:uppercase}
+    .play-field input,.play-field select,.play-field textarea{width:100%;min-height:43px;padding:11px;border:1px solid var(--line);outline:none;background:var(--paper);color:var(--ink);font:11px var(--font-mono)}
+    .play-field textarea{min-height:130px;resize:vertical;line-height:1.7}
+    .play-field input:focus,.play-field select:focus,.play-field textarea:focus{border-color:var(--ink)}
+    .play-row{display:grid;grid-template-columns:110px 1fr;gap:9px}
+    .play-run{width:100%;min-height:46px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:11px;font-weight:700;cursor:pointer}
+    .play-run:disabled{opacity:.5;cursor:wait}
+    .play-result{min-height:330px;padding:18px;background:#171717;color:#f5f2e9;font:11px/1.8 var(--font-mono);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+    .play-result-meta{display:flex;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);color:#77746b;font:9px var(--font-mono)}
+    .play-note{margin-top:15px;color:#99958a;font-size:10px;line-height:1.7}
+    @media(max-width:760px){.play-main{padding-top:45px}.play-layout{grid-template-columns:1fr}.play-result{min-height:230px}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI — DEVELOPER API PLATFORM</span>
+    <a href="/docs">Documentation <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/explorer">API Explorer</a>
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/login" class="header-login">Sign in</a>
+      <a href="/login" class="button button-dark button-small">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="play-main">
+    <section class="play-heading">
+      <div class="play-kicker">YANZAPI / DEVELOPER TOOLS</div>
+      <h1>API <span>Playground.</span></h1>
+      <p>Send requests to your selected endpoint and inspect the response directly.</p>
+    </section>
+
+    <div class="play-layout">
+      <section class="play-panel">
+        <div class="play-panel-head">
+          <strong>Request builder</strong>
+          <span>CONFIGURATION</span>
+        </div>
+
+        <form class="play-form" id="play-form">
+          <div class="play-field">
+            <label for="play-key">API key</label>
+            <input id="play-key" type="password" placeholder="YANZ-••••••••••••" autocomplete="off" required>
+          </div>
+
+          <div class="play-field">
+            <label for="play-endpoint">Endpoint</label>
+            <select id="play-endpoint" required>
+              <option value="">Loading endpoints...</option>
+            </select>
+          </div>
+
+          <div class="play-field">
+            <label for="play-method">Request method</label>
+            <select id="play-method">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+            </select>
+          </div>
+
+          <div class="play-field">
+            <label for="play-params">Parameters / JSON body</label>
+            <textarea id="play-params" spellcheck="false" placeholder='{"text":"Hello world"}'></textarea>
+          </div>
+
+          <button class="play-run" id="play-submit" type="submit">
+            Run request →
+          </button>
+
+          <p class="play-note">
+            Your API key is sent in the request header. Do not share it with anyone.
+          </p>
+        </form>
+      </section>
+
+      <section class="play-panel">
+        <div class="play-panel-head">
+          <strong>Response</strong>
+          <span id="play-response-state">WAITING</span>
+        </div>
+
+        <div class="play-result-meta">
+          <span id="play-status">STATUS —</span>
+          <span id="play-time">TIME —</span>
+        </div>
+
+        <pre class="play-result" id="play-output">{
+  "message": "Your response will appear here."
+}</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

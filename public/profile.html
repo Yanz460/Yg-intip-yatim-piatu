@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Account Profile — YANZAPI</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/profile.js" defer></script>
+
+  <style>
+    .profile-main{max-width:1050px;margin:auto;padding:48px var(--page-padding) 90px}
+    .profile-heading{margin-bottom:30px}
+    .profile-kicker{font:9px var(--font-mono);color:#77746b;letter-spacing:.1em}
+    .profile-heading h1{margin-top:13px;font:700 clamp(36px,5vw,54px)/1 var(--font-heading);letter-spacing:-.075em}
+    .profile-heading p{margin-top:10px;color:#77746b;font-size:11px}
+    .profile-layout{display:grid;grid-template-columns:270px 1fr;gap:14px}
+    .profile-card,.profile-form{border:1px solid var(--line);background:var(--white)}
+    .profile-card{padding:22px}
+    .profile-avatar{width:65px;height:65px;display:grid;place-items:center;background:#d9ff43;color:#171717;font:700 25px var(--font-heading)}
+    .profile-name{margin-top:17px;font:600 19px var(--font-heading)}
+    .profile-email{margin-top:5px;color:#77746b;font-size:10px;overflow-wrap:anywhere}
+    .profile-role{display:inline-block;margin-top:14px;padding:6px 9px;background:#eee9dc;font:9px var(--font-mono)}
+    .profile-links{display:grid;gap:5px;margin-top:25px}
+    .profile-links a{padding:11px 9px;color:#77746b;font-size:10px}
+    .profile-links a:hover{background:#f5f2e9;color:#171717}
+    .profile-form{padding:23px}
+    .profile-form h2{font:600 17px var(--font-heading)}
+    .profile-form>p{margin-top:7px;color:#77746b;font-size:10px;line-height:1.8}
+    .profile-field{margin-top:21px}
+    .profile-field label{display:block;margin-bottom:8px;color:#77746b;font:9px var(--font-mono);text-transform:uppercase}
+    .profile-field input{width:100%;min-height:42px;padding:11px;border:1px solid var(--line);outline:none;background:var(--paper);font-size:11px}
+    .profile-field input:focus{border-color:var(--ink)}
+    .profile-save{min-height:42px;margin-top:24px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:10px;font-weight:700;cursor:pointer}
+    .profile-message{display:none;margin-top:15px;padding:11px;border:1px solid var(--line);font-size:10px;line-height:1.7}
+    .profile-message.visible{display:block}
+    .profile-danger{margin-top:20px;padding:16px;border:1px solid #e3c7bc}
+    .profile-danger h3{font:600 13px var(--font-heading)}
+    .profile-danger p{margin-top:6px;color:#77746b;font-size:10px;line-height:1.8}
+    @media(max-width:700px){.profile-layout{grid-template-columns:1fr}.profile-card{display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:center}.profile-avatar{grid-row:span 2}.profile-name{margin-top:0}.profile-role{justify-self:start}.profile-links{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI / ACCOUNT SETTINGS</span>
+    <a href="/docs">Documentation ↗</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/dashboard">Overview</a>
+      <a href="/explorer">API Explorer</a>
+      <a href="/playground">Playground</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="/dashboard">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="profile-main">
+    <section class="profile-heading">
+      <div class="profile-kicker">WORKSPACE / PERSONAL SETTINGS</div>
+      <h1>Your profile<span>.</span></h1>
+      <p>Manage your account information and security settings.</p>
+    </section>
+
+    <div class="profile-layout">
+      <aside class="profile-card">
+        <div class="profile-avatar" id="profile-avatar">Y</div>
+        <div>
+          <div class="profile-name" id="profile-display-name">Loading...</div>
+          <div class="profile-email" id="profile-display-email">Loading account...</div>
+          <span class="profile-role" id="profile-role">USER</span>
+        </div>
+
+        <nav class="profile-links">
+          <a href="/dashboard">Overview ↗</a>
+          <a href="/dashboard/keys">API Keys ↗</a>
+          <a href="/dashboard/usage">Usage History ↗</a>
+          <a href="/pricing">Plans ↗</a>
+        </nav>
+      </aside>
+
+      <section class="profile-form">
+        <h2>Personal information</h2>
+        <p>Update the information associated with your YANZAPI account.</p>
+
+        <form id="profile-form">
+          <div class="profile-field">
+            <label for="profile-name">Display name</label>
+            <input id="profile-name" name="name" type="text" maxlength="80" required>
+          </div>
+
+          <div class="profile-field">
+            <label for="profile-email">Email address</label>
+            <input id="profile-email" name="email" type="email" disabled>
+          </div>
+
+          <div class="profile-field">
+            <label for="profile-password">New password</label>
+            <input id="profile-password" name="password" type="password" minlength="10" autocomplete="new-password" placeholder="Leave empty to keep current password">
+          </div>
+
+          <div class="profile-field">
+            <label for="profile-password-confirm">Confirm new password</label>
+            <input id="profile-password-confirm" name="passwordConfirm" type="password" minlength="10" autocomplete="new-password" placeholder="Repeat your new password">
+          </div>
+
+          <button class="profile-save" id="profile-save" type="submit">Save changes →</button>
+          <div class="profile-message" id="profile-message" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="profile-danger">
+          <h3>Account security</h3>
+          <p>Your account is managed by the YANZAPI administrator. Contact the administrator if you need account recovery or account deletion.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

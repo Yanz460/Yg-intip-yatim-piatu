@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>API Keys — YANZAPI</title>
+  <meta name="description" content="Manage your YANZAPI API keys.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/keys.js" defer></script>
+
+  <style>
+    .keys-main{max-width:1200px;margin:auto;padding:48px var(--page-padding) 90px}
+    .keys-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px}
+    .keys-kicker{font:9px var(--font-mono);color:#77746b;letter-spacing:.1em}
+    .keys-heading h1{margin-top:13px;font:700 clamp(36px,5vw,54px)/1 var(--font-heading);letter-spacing:-.075em}
+    .keys-heading p{margin-top:10px;color:#77746b;font-size:11px}
+    .keys-create{min-height:43px;padding:0 17px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:10px;font-weight:700;cursor:pointer}
+    .keys-create:disabled{opacity:.5;cursor:wait}
+    .keys-notice{margin-bottom:18px;padding:14px;border:1px solid #d8d0c3;background:#eee9dc;color:#5c574c;font-size:10px;line-height:1.8}
+    .keys-message{display:none;margin-bottom:15px;padding:12px;border:1px solid var(--line);font-size:11px;line-height:1.7}
+    .keys-message.visible{display:block}
+    .keys-message.error{border-color:#ff6847;background:#fff0eb;color:#9b412e}
+    .keys-message.success{border-color:#9cae50;background:#f1f5df;color:#56651d}
+    .keys-panel{border:1px solid var(--line);background:var(--white)}
+    .keys-panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 20px;border-bottom:1px solid var(--line)}
+    .keys-panel-head h2{font:600 15px var(--font-heading)}
+    .keys-count{font:9px var(--font-mono);color:#77746b}
+    .keys-table-wrap{overflow-x:auto}
+    .keys-table{width:100%;min-width:650px;border-collapse:collapse;text-align:left}
+    .keys-table th,.keys-table td{padding:15px 18px;border-bottom:1px solid var(--line);font-size:10px}
+    .keys-table th{color:#99958a;font:9px var(--font-mono)}
+    .keys-table code{font:10px var(--font-mono);overflow-wrap:anywhere}
+    .key-status{display:inline-block;padding:5px 8px;background:#edf2dc;color:#52631d;font:9px var(--font-mono)}
+    .key-status.revoked,.key-status.expired,.key-status.disabled{background:#f4e7e1;color:#a34b36}
+    .key-revoke{padding:7px 10px;border:1px solid #d8b6aa;background:transparent;color:#a34b36;font-size:9px;cursor:pointer}
+    .keys-empty{padding:35px 15px;text-align:center;color:#99958a;font-size:11px}
+    .key-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(23,23,23,.55)}
+    .key-modal.open{display:flex}
+    .key-modal-card{width:100%;max-width:470px;padding:25px;border:1px solid var(--ink);background:var(--white)}
+    .key-modal-card h2{font:600 22px var(--font-heading)}
+    .key-modal-card p{margin-top:9px;color:#77746b;font-size:11px;line-height:1.8}
+    .key-output{margin-top:18px;padding:14px;border:1px solid var(--line);background:var(--paper);font:11px var(--font-mono);overflow-wrap:anywhere;user-select:all}
+    .key-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+    .key-modal-actions button{min-height:38px;padding:0 13px;border:1px solid var(--ink);font-size:10px;font-weight:700;cursor:pointer}
+    .key-copy{background:var(--ink);color:white}
+    .key-close{background:transparent}
+    @media(max-width:650px){.keys-main{padding-top:35px}.keys-heading{align-items:flex-start;flex-direction:column}.keys-create{width:100%}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI / DEVELOPER WORKSPACE</span>
+    <a href="/docs">Documentation ↗</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/dashboard">Overview</a>
+      <a href="/explorer">API Explorer</a>
+      <a href="/playground">Playground</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="/dashboard">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="keys-main">
+    <section class="keys-heading">
+      <div>
+        <div class="keys-kicker">WORKSPACE / CREDENTIALS</div>
+        <h1>API keys<span>.</span></h1>
+        <p>Manage the credentials used to access YANZAPI endpoints.</p>
+      </div>
+      <button class="keys-create" id="create-key" type="button">+ Generate new key</button>
+    </section>
+
+    <div class="keys-notice">
+      Keep your API keys private. Never publish them in frontend source code,
+      public repositories, or client-side applications. Use the
+      <strong>X-API-Key</strong> request header whenever possible.
+    </div>
+
+    <div class="keys-message" id="keys-message" role="status" aria-live="polite"></div>
+
+    <section class="keys-panel">
+      <div class="keys-panel-head">
+        <h2>Your credentials</h2>
+        <span class="keys-count" id="keys-count">0 KEYS</span>
+      </div>
+
+      <div class="keys-table-wrap">
+        <table class="keys-table">
+          <thead>
+            <tr>
+              <th>NAME / KEY</th>
+              <th>STATUS</th>
+              <th>REMAINING</th>
+              <th>EXPIRES</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="keys-list">
+            <tr>
+              <td colspan="5" class="keys-empty">Loading API keys...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="key-modal" id="key-modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="key-modal-card">
+      <h2 id="key-modal-title">Your new API key</h2>
+      <p>
+        Copy this key now and store it somewhere safe. For security,
+        the full key will not be shown again.
+      </p>
+      <div class="key-output" id="key-output"></div>
+      <div class="key-modal-actions">
+        <button class="key-close" id="close-key-modal" type="button">Close</button>
+        <button class="key-copy" id="copy-new-key" type="button">Copy API key</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

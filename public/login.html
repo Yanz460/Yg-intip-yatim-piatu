@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Sign in — YANZAPI</title>
+  <meta name="description" content="Sign in to your YANZAPI developer account.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/login.js" defer></script>
+
+  <style>
+    .auth-main{max-width:1100px;min-height:75vh;margin:auto;padding:65px var(--page-padding);display:grid;grid-template-columns:1fr 430px;align-items:center;gap:65px}
+    .auth-intro{padding:25px 0}
+    .auth-kicker{color:#77746b;font:10px var(--font-mono);letter-spacing:.09em}
+    .auth-intro h1{max-width:570px;margin-top:22px;font:700 clamp(45px,7vw,75px)/.98 var(--font-heading);letter-spacing:-.085em}
+    .auth-intro h1 span{color:#77746b}
+    .auth-intro p{max-width:410px;margin-top:22px;color:#77746b;font-size:13px;line-height:1.9}
+    .auth-card{padding:30px;border:1px solid var(--ink);background:var(--white)}
+    .auth-card h2{font:600 25px var(--font-heading);letter-spacing:-.05em}
+    .auth-card>p{margin-top:8px;color:#77746b;font-size:11px;line-height:1.8}
+    .auth-field{margin-top:22px}
+    .auth-field label{display:block;margin-bottom:8px;font:9px var(--font-mono);color:#77746b;text-transform:uppercase}
+    .auth-field input{width:100%;min-height:45px;padding:12px;border:1px solid var(--line);outline:none;background:var(--paper);font:11px var(--font-mono)}
+    .auth-field input:focus{border-color:var(--ink)}
+    .auth-submit{width:100%;min-height:47px;margin-top:25px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:11px;font-weight:700;cursor:pointer}
+    .auth-submit:disabled{opacity:.55;cursor:wait}
+    .auth-message{display:none;margin-top:17px;padding:12px;border:1px solid var(--line);font-size:11px;line-height:1.7}
+    .auth-message.visible{display:block}
+    .auth-message.error{border-color:#ff6847;color:#9b412e;background:#fff0eb}
+    .auth-message.success{border-color:#9cae50;color:#56651d;background:#f1f5df}
+    .auth-footer{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:#99958a;font-size:10px;line-height:1.8}
+    @media(max-width:800px){.auth-main{grid-template-columns:1fr;gap:25px;padding-top:40px}.auth-intro{padding:0}.auth-intro h1{font-size:54px}.auth-card{max-width:500px;width:100%;margin:auto}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI — PRIVATE DEVELOPER ACCESS</span>
+    <a href="/docs">Documentation <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/explorer">API Explorer</a>
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-intro">
+      <div class="auth-kicker">YANZAPI / ACCOUNT ACCESS</div>
+      <h1>Your tools.<br><span>One API.</span></h1>
+      <p>
+        Access your API keys, monitor usage, and manage
+        integrations from one private workspace.
+      </p>
+    </section>
+
+    <section class="auth-card">
+      <h2>Welcome back.</h2>
+      <p>Sign in using the account credentials provided by your administrator.</p>
+
+      <form id="login-form">
+        <div class="auth-field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button class="auth-submit" id="login-submit" type="submit">
+          Sign in →
+        </button>
+
+        <div class="auth-message" id="login-message" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="auth-footer">
+        Account creation is restricted. Contact your YANZAPI administrator
+        if you need an account or assistance accessing your workspace.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

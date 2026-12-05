@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+
+  <title>API Explorer — YANZAPI</title>
+
+  <meta
+    name="description"
+    content="Explore and discover available API endpoints on YANZAPI."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    .explorer-main {
+      max-width: 1440px;
+      min-height: 75vh;
+      margin: auto;
+      padding: 65px var(--page-padding) 100px;
+    }
+
+    .explorer-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .explorer-kicker {
+      color: #77746b;
+      font: 9px var(--font-mono);
+      letter-spacing: .08em;
+    }
+
+    .explorer-heading h1 {
+      margin-top: 20px;
+      font: 700 clamp(48px, 7vw, 82px)/.95 var(--font-heading);
+      letter-spacing: -.085em;
+    }
+
+    .explorer-heading h1 span {
+      font: italic 400 1em var(--font-editorial);
+    }
+
+    .explorer-description {
+      max-width: 350px;
+      color: #77746b;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .explorer-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 15px;
+      padding: 18px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .explorer-search {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .explorer-search:focus {
+      border-color: var(--ink);
+    }
+
+    .explorer-filter {
+      min-width: 165px;
+      padding: 0 13px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .explorer-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 23px 0 14px;
+      color: #77746b;
+      font: 9px var(--font-mono);
+      letter-spacing: .05em;
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .api-card {
+      min-width: 0;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      background: var(--white);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .api-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .api-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .api-category {
+      color: #77746b;
+      font: 9px var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .api-status {
+      padding: 5px 8px;
+      background: #edf2d9;
+      color: #56651d;
+      font: 8px var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .api-status.premium {
+      background: #ffe4dc;
+      color: #9b412e;
+    }
+
+    .api-card h2 {
+      margin-top: 24px;
+      font: 700 22px var(--font-heading);
+      letter-spacing: -.055em;
+    }
+
+    .api-description {
+      min-height: 43px;
+      margin-top: 8px;
+      color: #77746b;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .api-endpoint {
+      margin-top: 21px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .api-method {
+      flex: 0 0 auto;
+      color: #63791a;
+      font: 500 9px var(--font-mono);
+    }
+
+    .api-path {
+      overflow: hidden;
+      color: #46443e;
+      font: 10px var(--font-mono);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .api-card-bottom {
+      margin-top: 19px;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+    }
+
+    .api-version {
+      color: #99958a;
+      font: 9px var(--font-mono);
+    }
+
+    .api-detail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .api-detail-link span {
+      font-size: 16px;
+    }
+
+    .explorer-empty {
+      grid-column: 1 / -1;
+      padding: 65px 20px;
+      border: 1px dashed var(--line);
+      color: #77746b;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .explorer-empty strong {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--ink);
+      font: 600 20px var(--font-heading);
+    }
+
+    .explorer-pagination {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .explorer-pagination button {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .explorer-pagination button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .explorer-page-number {
+      color: #77746b;
+      font: 10px var(--font-mono);
+    }
+
+    @media (max-width: 720px) {
+      .explorer-main {
+        padding-top: 50px;
+      }
+
+      .explorer-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 30px;
+      }
+
+      .explorer-description {
+        max-width: 460px;
+      }
+
+      .explorer-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .explorer-filter {
+        min-height: 44px;
+      }
+
+      .explorer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .api-card {
+        padding: 19px;
+      }
+    }
+  </style>
+
+  <script src="/assets/js/app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI — DEVELOPER API PLATFORM</span>
+    <a href="/docs">Documentation <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand" aria-label="YANZAPI home">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/explorer">API Explorer</a>
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/login" class="header-login">Sign in</a>
+      <a href="/login" class="button button-dark button-small">
+        Dashboard
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 10h12M10 4l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <button
+        class="mobile-menu-button"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-navigation" id="mobile-navigation" hidden>
+    <a href="/explorer">API Explorer</a>
+    <a href="/docs">Documentation</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/login">Sign in</a>
+  </nav>
+
+  <main class="explorer-main">
+
+    <section class="explorer-heading">
+      <div>
+        <div class="explorer-kicker">YANZAPI / API DIRECTORY</div>
+        <h1>Explore <span>APIs.</span></h1>
+      </div>
+
+      <p class="explorer-description">
+        Discover available endpoints, inspect their parameters,
+        and find the right tools for your next integration.
+      </p>
+    </section>
+
+    <section aria-label="API search and filters">
+      <div class="explorer-toolbar">
+        <input
+          class="explorer-search"
+          id="api-search"
+          type="search"
+          placeholder="Search endpoints, tools, or descriptions..."
+          autocomplete="off"
+          aria-label="Search APIs"
+        >
+
+        <select
+          class="explorer-filter"
+          id="api-category"
+          aria-label="Filter by category"
+        >
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div class="explorer-meta">
+        <span id="api-result-count">LOADING API DIRECTORY...</span>
+        <span>YANZAPI / CATALOG</span>
+      </div>
+
+      <div
+        class="explorer-grid"
+        id="api-grid"
+        aria-live="polite"
+      >
+        <div class="explorer-empty">
+          <strong>Loading API directory</strong>
+          Fetching available endpoints...
+        </div>
+      </div>
+
+      <div class="explorer-pagination" id="api-pagination" hidden>
+        <button id="api-previous" type="button">Previous</button>
+        <span class="explorer-page-number" id="api-page-number">1 / 1</span>
+        <button id="api-next" type="button">Next</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+
+    <span class="footer-copy">
+      © 2026 YANZAPI. BUILT FOR DEVELOPERS.
+    </span>
+
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/login">Dashboard</a>
+    </div>
+  </footer>
+
+
+<script src="/assets/js/explorer.js" defer></script>
+</body>
+</html>
+

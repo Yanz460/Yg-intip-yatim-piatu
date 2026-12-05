@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Dashboard — YANZAPI</title>
+  <meta name="description" content="Manage your YANZAPI API account and usage.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/dashboard.js" defer></script>
+
+  <style>
+    .dash-main{max-width:1400px;margin:auto;padding:45px var(--page-padding) 90px}
+    .dash-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:35px}
+    .dash-kicker{color:#77746b;font:9px var(--font-mono);letter-spacing:.08em}
+    .dash-top h1{margin-top:13px;font:700 clamp(34px,5vw,55px)/1 var(--font-heading);letter-spacing:-.075em}
+    .dash-top p{margin-top:10px;color:#77746b;font-size:11px}
+    .dash-date{color:#77746b;font:10px var(--font-mono)}
+    .dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .dash-stat{padding:19px;border:1px solid var(--line);background:var(--white)}
+    .dash-stat-label{color:#77746b;font:9px var(--font-mono);text-transform:uppercase}
+    .dash-stat-value{margin-top:17px;font:700 clamp(25px,3vw,37px) var(--font-heading);letter-spacing:-.06em}
+    .dash-stat-note{margin-top:7px;color:#99958a;font-size:10px}
+    .dash-content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:13px;margin-top:25px}
+    .dash-panel{min-width:0;border:1px solid var(--line);background:var(--white)}
+    .dash-panel-head{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+    .dash-panel-head h2{font:600 15px var(--font-heading)}
+    .dash-panel-head a{font-size:10px;font-weight:700}
+    .dash-panel-body{padding:19px}
+    .dash-key{padding:14px;border:1px solid var(--line);background:var(--paper)}
+    .dash-key-label{color:#99958a;font:9px var(--font-mono)}
+    .dash-key-value{margin-top:9px;overflow-wrap:anywhere;font:11px var(--font-mono)}
+    .dash-key-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .dash-action{min-height:36px;padding:0 12px;border:1px solid var(--ink);background:transparent;font-size:10px;font-weight:700;cursor:pointer}
+    .dash-action.primary{background:var(--ink);color:white}
+    .dash-plan{padding:19px;background:#d9ff43}
+    .dash-plan-label{font:9px var(--font-mono)}
+    .dash-plan-name{margin-top:15px;font:700 29px var(--font-heading);letter-spacing:-.05em}
+    .dash-plan p{margin-top:8px;font-size:10px;line-height:1.8}
+    .dash-usage{height:8px;margin-top:17px;background:rgba(23,23,23,.15)}
+    .dash-usage-fill{height:100%;width:0;background:var(--ink)}
+    .dash-usage-text{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font:9px var(--font-mono)}
+    .dash-history{width:100%;border-collapse:collapse;font-size:10px}
+    .dash-history th,.dash-history td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+    .dash-history th{color:#99958a;font:9px var(--font-mono)}
+    .dash-history td code{font:10px var(--font-mono)}
+    .dash-empty{padding:25px 10px;color:#99958a;text-align:center;font-size:11px}
+    .dash-message{margin-bottom:15px;color:#77746b;font-size:11px}
+    @media(max-width:900px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-content{grid-template-columns:1fr}}
+    @media(max-width:560px){.dash-main{padding-top:35px}.dash-top{align-items:flex-start;flex-direction:column}.dash-grid{gap:8px}.dash-stat{padding:14px}.dash-stat-value{font-size:27px}.dash-history{min-width:480px}.dash-history-wrap{overflow-x:auto}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI / USER WORKSPACE</span>
+    <a href="/docs">Documentation ↗</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/dashboard">Overview</a>
+      <a href="/explorer">API Explorer</a>
+      <a href="/playground">Playground</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-login" id="logout-button" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="dash-top">
+      <div>
+        <div class="dash-kicker">WORKSPACE / OVERVIEW</div>
+        <h1>Dashboard<span>.</span></h1>
+        <p>Monitor your API activity and manage your account.</p>
+      </div>
+      <div class="dash-date" id="dashboard-date">YANZAPI / USER</div>
+    </section>
+
+    <div class="dash-message" id="dashboard-message" role="status"></div>
+
+    <section class="dash-grid">
+      <article class="dash-stat">
+        <div class="dash-stat-label">Remaining requests</div>
+        <div class="dash-stat-value" id="stat-remaining">—</div>
+        <div class="dash-stat-note">Available API quota</div>
+      </article>
+      <article class="dash-stat">
+        <div class="dash-stat-label">Total requests</div>
+        <div class="dash-stat-value" id="stat-total">—</div>
+        <div class="dash-stat-note">Successful API usage</div>
+      </article>
+      <article class="dash-stat">
+        <div class="dash-stat-label">Active API keys</div>
+        <div class="dash-stat-value" id="stat-keys">—</div>
+        <div class="dash-stat-note">Currently enabled keys</div>
+      </article>
+      <article class="dash-stat">
+        <div class="dash-stat-label">Current plan</div>
+        <div class="dash-stat-value" id="stat-plan">—</div>
+        <div class="dash-stat-note" id="stat-expiry">Plan information</div>
+      </article>
+    </section>
+
+    <section class="dash-content">
+      <article class="dash-panel">
+        <div class="dash-panel-head">
+          <h2>API key</h2>
+          <a href="/dashboard/keys">Manage keys ↗</a>
+        </div>
+        <div class="dash-panel-body">
+          <div class="dash-key">
+            <div class="dash-key-label">PRIMARY API KEY</div>
+            <div class="dash-key-value" id="dashboard-key">Loading API key...</div>
+            <div class="dash-key-actions">
+              <button class="dash-action" id="copy-key" type="button">Copy key</button>
+              <button class="dash-action primary" id="generate-key" type="button">Generate key</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dash-panel">
+        <div class="dash-panel-head">
+          <h2>Plan usage</h2>
+          <a href="/pricing">View plans ↗</a>
+        </div>
+        <div class="dash-panel-body">
+          <div class="dash-plan">
+            <div class="dash-plan-label">CURRENT SUBSCRIPTION</div>
+            <div class="dash-plan-name" id="plan-name">Loading...</div>
+            <p id="plan-description">Your current API access information.</p>
+            <div class="dash-usage">
+              <div class="dash-usage-fill" id="usage-fill"></div>
+            </div>
+            <div class="dash-usage-text">
+              <span id="usage-used">0 used</span>
+              <span id="usage-total">0 total</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dash-panel" style="margin-top:14px">
+      <div class="dash-panel-head">
+        <h2>Recent API requests</h2>
+        <a href="/dashboard/usage">View history ↗</a>
+      </div>
+      <div class="dash-panel-body dash-history-wrap">
+        <table class="dash-history">
+          <thead>
+            <tr>
+              <th>ENDPOINT</th>
+              <th>METHOD</th>
+              <th>STATUS</th>
+              <th>TIME</th>
+              <th>DATE</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-history">
+            <tr><td colspan="5" class="dash-empty">Loading request history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/explorer">API Explorer</a>
+    </div>
+  </footer>
+</body>
+</html>

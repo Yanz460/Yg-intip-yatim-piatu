@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>API Management — YANZAPI</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/admin-tools.js" defer></script>
+
+  <style>
+    .tools-main{max-width:1200px;margin:auto;padding:42px var(--page-padding) 90px}
+    .tools-heading{margin-bottom:28px}
+    .tools-kicker{font:9px var(--font-mono);letter-spacing:.12em;color:#77746b}
+    .tools-heading h1{margin-top:12px;font:700 clamp(35px,5vw,52px)/1 var(--font-heading);letter-spacing:-.075em}
+    .tools-heading p{margin-top:10px;color:#77746b;font-size:11px}
+    .tools-layout{display:grid;grid-template-columns:220px 1fr;gap:13px}
+    .tools-sidebar,.tools-content{border:1px solid var(--line);background:var(--white)}
+    .tools-sidebar{padding:12px;height:max-content}
+    .tools-sidebar a{display:block;padding:12px 10px;color:#77746b;font-size:10px}
+    .tools-sidebar a.active,.tools-sidebar a:hover{background:#f5f2e9;color:#171717}
+    .tools-sidebar-label{padding:12px 10px 6px;color:#999487;font:9px var(--font-mono)}
+    .tools-content-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px;border-bottom:1px solid var(--line)}
+    .tools-content-head h2{font:600 16px var(--font-heading)}
+    .tools-content-head p{margin-top:5px;color:#77746b;font-size:9px}
+    .tools-add{height:36px;padding:0 13px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:10px;cursor:pointer}
+    .tools-filters{display:flex;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+    .tools-filters input,.tools-filters select{height:35px;padding:0 10px;border:1px solid var(--line);background:var(--paper);font-size:10px;outline:none}
+    .tools-filters input{flex:1;min-width:0}
+    .tools-table-wrap{overflow-x:auto}
+    .tools-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+    .tools-table th{padding:12px 14px;background:#f5f2e9;color:#77746b;font:9px var(--font-mono);font-weight:400}
+    .tools-table td{padding:14px;border-top:1px solid var(--line);font-size:10px}
+    .tools-endpoint{font-family:var(--font-mono);font-size:9px}
+    .tools-muted{margin-top:5px;color:#77746b;font-size:9px}
+    .tools-status{display:inline-block;padding:5px 7px;background:#eee9dc;font:9px var(--font-mono)}
+    .tools-status.enabled{background:#e9f0d7;color:#536525}
+    .tools-status.disabled{background:#f7e2dc;color:#a34b36}
+    .tools-action{padding:6px 8px;border:1px solid var(--line);background:transparent;font-size:9px;cursor:pointer}
+    .tools-empty{padding:35px;text-align:center;color:#77746b;font-size:10px}
+    .tools-pagination{display:flex;justify-content:space-between;padding:13px 16px;border-top:1px solid var(--line);font-size:9px;color:#77746b}
+    .tools-pagination button{padding:7px 10px;border:1px solid var(--line);background:transparent;font-size:9px;cursor:pointer}
+    .tools-message{display:none;margin-top:12px;padding:11px;border:1px solid var(--line);font-size:10px}
+    .tools-message.visible{display:block}
+    .tools-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:#17171780}
+    .tools-modal.open{display:grid}
+    .tools-modal-card{width:min(100%,470px);max-height:90vh;overflow:auto;padding:22px;border:1px solid var(--line);background:var(--paper)}
+    .tools-modal-card h2{font:600 20px var(--font-heading)}
+    .tools-modal-card p{margin-top:7px;color:#77746b;font-size:10px;line-height:1.7}
+    .tools-field{margin-top:15px}
+    .tools-field label{display:block;margin-bottom:7px;color:#77746b;font:9px var(--font-mono)}
+    .tools-field input,.tools-field select,.tools-field textarea{width:100%;min-height:39px;padding:10px;border:1px solid var(--line);background:white;font:11px var(--font-body)}
+    .tools-field textarea{min-height:85px;resize:vertical}
+    .tools-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+    .tools-cancel{height:36px;padding:0 12px;border:1px solid var(--line);background:transparent;font-size:10px;cursor:pointer}
+    @media(max-width:760px){.tools-layout{grid-template-columns:1fr}.tools-sidebar{display:flex;gap:3px;overflow-x:auto}.tools-sidebar-label{display:none}.tools-sidebar a{white-space:nowrap}}
+    @media(max-width:520px){.tools-content-head{align-items:flex-start;flex-direction:column}.tools-filters{flex-wrap:wrap}.tools-filters input{flex-basis:100%}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI / OWNER MANAGEMENT</span>
+    <a href="/admin">Back to owner console ↗</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/admin">Overview</a>
+      <a href="/admin/tools">API Management</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-login">OWNER ACCESS</span>
+    </div>
+  </header>
+
+  <main class="tools-main">
+    <section class="tools-heading">
+      <div class="tools-kicker">SYSTEM MANAGEMENT / API REGISTRY</div>
+      <h1>API management<span>.</span></h1>
+      <p>Control endpoint availability and manage the API catalog.</p>
+    </section>
+
+    <div class="tools-layout">
+      <aside class="tools-sidebar">
+        <div class="tools-sidebar-label">MANAGEMENT</div>
+        <a href="/admin">Overview</a>
+        <a href="/admin">Users & Accounts</a>
+        <a href="/admin/tools" class="active">API Registry</a>
+        <a href="/admin/tools#settings">API Settings</a>
+        <div class="tools-sidebar-label">PLATFORM</div>
+        <a href="/pricing">Plans & Pricing</a>
+        <a href="/docs">Documentation</a>
+      </aside>
+
+      <section class="tools-content">
+        <div class="tools-content-head">
+          <div>
+            <h2>Endpoint registry</h2>
+            <p>Enable, disable and inspect registered API endpoints.</p>
+          </div>
+          <button class="tools-add" id="tools-refresh" type="button">Refresh ↻</button>
+        </div>
+
+        <div class="tools-filters">
+          <input id="tools-search" type="search" placeholder="Search endpoint or name...">
+          <select id="tools-status-filter">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="disabled">Disabled</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+        </div>
+
+        <div class="tools-table-wrap">
+          <table class="tools-table">
+            <thead>
+              <tr>
+                <th>ENDPOINT</th>
+                <th>METHOD</th>
+                <th>CATEGORY</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="tools-list">
+              <tr><td colspan="5" class="tools-empty">Loading API registry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tools-pagination">
+          <span id="tools-page-info">Page 1</span>
+          <div>
+            <button id="tools-prev" type="button">Previous</button>
+            <button id="tools-next" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tools-message" id="tools-message" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="tools-modal" id="tools-modal" aria-hidden="true">
+    <section class="tools-modal-card">
+      <h2>Register endpoint</h2>
+      <p>Register an API adapter that has already been reviewed and tested. Registration does not execute repository code automatically.</p>
+
+      <form id="tools-form">
+        <div class="tools-field">
+          <label for="tool-name">DISPLAY NAME</label>
+          <input id="tool-name" name="name" maxlength="100" required>
+        </div>
+
+        <div class="tools-field">
+          <label for="tool-slug">SLUG</label>
+          <input id="tool-slug" name="slug" maxlength="100" pattern="[a-z0-9-]+" placeholder="example-tool" required>
+        </div>
+
+        <div class="tools-field">
+          <label for="tool-endpoint">ENDPOINT PATH</label>
+          <input id="tool-endpoint" name="endpoint" placeholder="/api/example" required>
+        </div>
+
+        <div class="tools-field">
+          <label for="tool-method">HTTP METHOD</label>
+          <select id="tool-method" name="method">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+          </select>
+        </div>
+
+        <div class="tools-field">
+          <label for="tool-category">CATEGORY</label>
+          <input id="tool-category" name="category" maxlength="60" placeholder="Image, AI, Utility...">
+        </div>
+
+        <div class="tools-field">
+          <label for="tool-description">DESCRIPTION</label>
+          <textarea id="tool-description" name="description" maxlength="500"></textarea>
+        </div>
+
+        <div class="tools-modal-actions">
+          <button class="tools-cancel" id="tools-cancel" type="button">Cancel</button>
+          <button class="tools-add" id="tools-submit" type="submit">Register endpoint →</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">PRIVATE OWNER CONSOLE · 2026</span>
+    <div class="footer-links"><a href="/docs">Documentation</a></div>
+  </footer>
+</body>
+</html>

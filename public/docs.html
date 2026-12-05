@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Documentation — YANZAPI</title>
+  <meta name="description" content="Official YANZAPI API documentation and integration guide.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+
+  <style>
+    .docs-main{max-width:1250px;margin:auto;padding:60px var(--page-padding) 100px}
+    .docs-heading{margin-bottom:45px}
+    .docs-kicker{color:#77746b;font:10px var(--font-mono);letter-spacing:.08em}
+    .docs-heading h1{margin-top:17px;font:700 clamp(44px,7vw,75px)/1 var(--font-heading);letter-spacing:-.08em}
+    .docs-heading h1 span{font:italic 400 1em var(--font-editorial)}
+    .docs-heading p{max-width:570px;margin-top:17px;color:#77746b;font-size:13px;line-height:1.9}
+    .docs-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:45px}
+    .docs-sidebar{align-self:start;position:sticky;top:25px;padding:18px 0;border-top:1px solid var(--ink)}
+    .docs-sidebar-label{margin-bottom:14px;color:#99958a;font:9px var(--font-mono)}
+    .docs-sidebar a{display:block;padding:10px 0;color:#77746b;font-size:11px}
+    .docs-sidebar a:hover{color:var(--ink)}
+    .docs-section{padding:0 0 35px;margin-bottom:35px;border-bottom:1px solid var(--line);scroll-margin-top:25px}
+    .docs-section h2{margin-bottom:14px;font:600 25px var(--font-heading);letter-spacing:-.05em}
+    .docs-section h3{margin:24px 0 10px;font:600 15px var(--font-heading)}
+    .docs-section p,.docs-section li{color:#77746b;font-size:12px;line-height:1.9}
+    .docs-section ul{padding-left:20px}
+    .docs-code{position:relative;margin-top:14px;padding:18px;overflow:auto;background:#171717;color:#f5f2e9;font:11px/1.9 var(--font-mono);white-space:pre}
+    .docs-inline{padding:3px 6px;background:#eae6dc;color:#35332d;font:10px var(--font-mono)}
+    .docs-callout{margin-top:17px;padding:15px;border-left:3px solid #d9ff43;background:var(--white);color:#77746b;font-size:11px;line-height:1.8}
+    .docs-table-wrap{overflow-x:auto;margin-top:15px}
+    .docs-table{width:100%;border-collapse:collapse;background:var(--white);font-size:11px}
+    .docs-table th,.docs-table td{padding:13px;border:1px solid var(--line);text-align:left}
+    .docs-table th{background:var(--paper);font:9px var(--font-mono)}
+    @media(max-width:760px){.docs-main{padding-top:45px}.docs-layout{grid-template-columns:1fr;gap:25px}.docs-sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:0 15px}.docs-sidebar-label{grid-column:1/-1}}
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>YANZAPI — DEVELOPER API PLATFORM</span>
+    <a href="/explorer">Explore APIs <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="/explorer">API Explorer</a>
+      <a href="/docs">Documentation</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/login" class="header-login">Sign in</a>
+      <a href="/login" class="button button-dark button-small">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <section class="docs-heading">
+      <div class="docs-kicker">YANZAPI / DEVELOPER RESOURCES</div>
+      <h1>Build with <span>YANZAPI.</span></h1>
+      <p>
+        Everything you need to connect your application to YANZAPI,
+        authenticate requests, and handle API responses.
+      </p>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <div class="docs-sidebar-label">DOCUMENTATION</div>
+        <a href="#introduction">Introduction</a>
+        <a href="#authentication">Authentication</a>
+        <a href="#requests">Making requests</a>
+        <a href="#parameters">Parameters</a>
+        <a href="#responses">Responses</a>
+        <a href="#errors">Error handling</a>
+        <a href="#limits">Usage limits</a>
+        <a href="#examples">Code examples</a>
+      </aside>
+
+      <article>
+        <section class="docs-section" id="introduction">
+          <h2>Introduction</h2>
+          <p>
+            YANZAPI provides a unified API gateway for accessing multiple
+            tools through one account and one API key.
+          </p>
+          <h3>Base URL</h3>
+          <pre class="docs-code">https://your-domain.com/api</pre>
+          <div class="docs-callout">
+            Replace your-domain.com with the actual domain configured
+            for your YANZAPI deployment.
+          </div>
+        </section>
+
+        <section class="docs-section" id="authentication">
+          <h2>Authentication</h2>
+          <p>
+            Every API request must include a valid API key.
+            We recommend sending it through the X-API-Key header.
+          </p>
+          <pre class="docs-code">X-API-Key: YOUR_API_KEY</pre>
+          <p>
+            Never expose your API key in public frontend code,
+            shared screenshots, or public repositories.
+          </p>
+        </section>
+
+        <section class="docs-section" id="requests">
+          <h2>Making requests</h2>
+          <p>
+            Each tool has its own endpoint and supported HTTP method.
+            Check the API Explorer for the exact endpoint.
+          </p>
+          <pre class="docs-code">curl -X GET "https://your-domain.com/api/example?text=Hello" \
+  -H "X-API-Key: YOUR_API_KEY"</pre>
+        </section>
+
+        <section class="docs-section" id="parameters">
+          <h2>Parameters</h2>
+          <p>
+            Parameters depend on the selected endpoint.
+            Required fields, data types, and descriptions are listed
+            on each endpoint's detail page.
+          </p>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead>
+                <tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>string</td><td>Text values</td></tr>
+                <tr><td>number</td><td>Numeric values</td></tr>
+                <tr><td>boolean</td><td>True or false</td></tr>
+                <tr><td>array</td><td>List of values</td></tr>
+                <tr><td>object</td><td>Structured JSON data</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="responses">
+          <h2>Responses</h2>
+          <p>
+            JSON endpoints return structured JSON responses.
+            Image and video endpoints may return binary media directly.
+          </p>
+          <pre class="docs-code">{
+  "success": true,
+  "data": {
+    "message": "Request completed"
+  }
+}</pre>
+        </section>
+
+        <section class="docs-section" id="errors">
+          <h2>Error handling</h2>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead>
+                <tr><th>HTTP STATUS</th><th>MEANING</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>400</td><td>Invalid request or parameters</td></tr>
+                <tr><td>401</td><td>Missing or invalid API key</td></tr>
+                <tr><td>403</td><td>Insufficient permissions or limit</td></tr>
+                <tr><td>404</td><td>Endpoint not found</td></tr>
+                <tr><td>429</td><td>Rate limit exceeded</td></tr>
+                <tr><td>500</td><td>Internal server error</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="limits">
+          <h2>Usage limits</h2>
+          <p>
+            Successful API requests consume usage quota according to
+            the user's plan. Failed requests should not consume quota.
+            Current limits and expiration details are available in
+            the user dashboard.
+          </p>
+        </section>
+
+        <section class="docs-section" id="examples">
+          <h2>Code examples</h2>
+          <h3>JavaScript</h3>
+          <pre class="docs-code">const response = await fetch(
+  "https://your-domain.com/api/example?text=Hello",
+  {
+    headers: {
+      "X-API-Key": process.env.YANZAPI_KEY
+    }
+  }
+);
+
+const result = await response.json();
+console.log(result);</pre>
+
+          <h3>Python</h3>
+          <pre class="docs-code">import os
+import requests
+
+response = requests.get(
+    "https://your-domain.com/api/example",
+    params={"text": "Hello"},
+    headers={
+        "X-API-Key": os.environ["YANZAPI_KEY"]
+    },
+    timeout=30
+)
+
+print(response.json())</pre>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand">
+      <span class="brand-mark">Y.</span>
+      <span class="brand-name">YANZAPI<span class="brand-period">.</span></span>
+    </a>
+    <span class="footer-copy">© 2026 YANZAPI. BUILT FOR DEVELOPERS.</span>
+    <div class="footer-links">
+      <a href="/explorer">API Explorer</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+  </footer>
+</body>
+</html>
